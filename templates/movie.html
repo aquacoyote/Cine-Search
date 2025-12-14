@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.Title }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <nav class="header">
+        <a href="/" class="logo">CineSearch</a>
+        <a href="javascript:history.back()" style="color: rgba(255,255,255,0.7); text-decoration: none; font-weight: 500;">&larr; Back</a>
+    </nav>
+
+    <div class="movie-bg-container">
+        <div class="movie-backdrop" style="background-image: url('{{ movie.Poster }}');"></div>
+
+        <div class="movie-glass-card">
+            
+            <div class="movie-top-section">
+                
+                <img src="{{ movie.Poster }}" class="movie-poster" alt="{{ movie.Title }} Poster">
+                
+                <div class="info">
+                    <h1 style="font-size: 3rem; margin-bottom: 10px; line-height: 1.1;">{{ movie.Title }}</h1>
+                    
+                    <div style="margin-bottom: 25px; color: #cbd5e1; display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <span style="color: var(--accent-glow); font-weight: bold; background: rgba(99, 102, 241, 0.1); padding: 4px 8px; border-radius: 6px;">{{ movie.imdbRating }} ★</span>
+                        <span>•</span>
+                        <span>{{ movie.Year }}</span>
+                        <span>•</span>
+                        <span>{{ movie.Runtime }}</span>
+                        <span>•</span>
+                        <span style="border: 1px solid rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px; font-size: 0.8em;">{{ movie.Rated }}</span>
+                    </div>
+
+                    <p style="font-size: 1.1rem; line-height: 1.7; color: #e2e8f0; margin-bottom: 25px;">
+                        {{ movie.Plot }}
+                    </p>
+
+                    <button id="watchlist-btn" class="btn-watchlist" 
+                        onclick="toggleWatchlist('{{ movie.imdbID }}', '{{ movie.Title | replace('\'', '') }}', '{{ movie.Year }}', '{{ movie.Poster }}')">
+                        <span>+</span> Add to Watchlist
+                    </button>
+                    
+                    <script>
+                        document.addEventListener("DOMContentLoaded", () => checkWatchlistStatus('{{ movie.imdbID }}'));
+                    </script>
+
+                    <div style="height: 30px;"></div> 
+                    
+                    <div style="margin-bottom: 30px;">
+                        <h4 style="text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-bottom: 10px;">Cast</h4>
+                        <p style="color: #f1f5f9; font-weight: 500;">{{ movie.Actors }}</p>
+                    </div>
+
+                    {% if providers %}
+                    <div>
+                        <h4 style="text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); font-size: 0.8rem; margin-bottom: 10px;">Streaming On</h4>
+                        {% for p in providers %}
+                            <span class="tag">{{ p }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div> 
+            
+            {% if trailer %}
+            <div class="trailer-section">
+                <h3 style="font-size: 1.5rem; margin-bottom: 20px; color: #fff;">Official Trailer</h3>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/{{ trailer }}?modestbranding=1&rel=0" 
+                            title="YouTube video player" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results – {{ query }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <nav class="header">
+        <a href="/" class="logo">CineSearch</a>
+
+        <div class="header-search">
+            <form action="/search" method="get">
+                <input type="text" name="q" placeholder="Search again..." value="{{ query }}" autocomplete="off">
+            </form>
+        </div>
+
+        <a href="/watchlist" style="color: var(--text-muted); font-weight: 600; font-size: 0.9rem;">My Watchlist</a>
+    </nav>
+
+    <div class="container">
+        <div style="margin-bottom: 20px;">
+            <a href="/" style="color: var(--text-muted); font-size: 0.9rem;">&larr; Back to Home</a>
+        </div>
+
+        <h2 style="margin-bottom: 30px; font-weight: 300; font-size: 2rem;">
+            Results for <span style="background: linear-gradient(to right, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">"{{ query }}"</span>
+        </h2>
+        
+        <div class="grid">
+            {% for movie in movies %}
+            <a href="/movie/{{ movie.imdbID }}" class="card">
+                <img src="{{ movie.Poster if movie.Poster != 'N/A' else 'https://via.placeholder.com/300x450?text=No+Image' }}" loading="lazy">
+                <div class="card-content">
+                    <div class="card-title">{{ movie.Title }}</div>
+                    <div class="card-year">{{ movie.Year }}</div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <script src="/static/script.js"></script>
+</body>
+</html>

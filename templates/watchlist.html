@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Watchlist</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <nav class="header">
+        <a href="/" class="logo">CineSearch</a>
+        <a href="/" style="color: rgba(255,255,255,0.7);">Search Movies</a>
+    </nav>
+
+    <div class="container">
+        <h1 style="margin-bottom: 30px;">My Watchlist</h1>
+        
+        <div class="grid" id="watchlist-grid"></div>
+
+        <div id="empty-msg" style="display:none; text-align:center; margin-top: 50px; color: #94a3b8;">
+            <h2>Your list is empty.</h2>
+            <p>Go find some movies to add!</p>
+            <a href="/" class="btn-watchlist" style="background: var(--accent); margin-top: 20px;">Browse Movies</a>
+        </div>
+    </div>
+
+    <script>
+        const grid = document.getElementById('watchlist-grid');
+        const emptyMsg = document.getElementById('empty-msg');
+        
+        // 1. Get movies from LocalStorage
+        const savedMovies = JSON.parse(localStorage.getItem('watchlist') || '[]');
+
+        if (savedMovies.length === 0) {
+            emptyMsg.style.display = 'block';
+        } else {
+            // 2. Loop through movies and create cards
+            savedMovies.forEach(movie => {
+                const card = document.createElement('a');
+                card.href = `/movie/${movie.id}`;
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${movie.poster}" loading="lazy">
+                    <div class="card-content">
+                        <div class="card-title">${movie.title}</div>
+                        <div class="card-year">${movie.year}</div>
+                        <button class="remove-btn" style="z-index:10; position:absolute; top:10px; right:10px; background:red; border:none; color:white; border-radius:50%; width:30px; height:30px; cursor:pointer;">×</button>
+                    </div>
+                `;
+                
+                // Remove button logic
+                card.querySelector('.remove-btn').onclick = (e) => {
+                    e.preventDefault(); // Stop click from opening movie
+                    removeFromList(movie.id);
+                };
+
+                grid.appendChild(card);
+            });
+        }
+
+        function removeFromList(id) {
+            const newList = savedMovies.filter(m => m.id !== id);
+            localStorage.setItem('watchlist', JSON.stringify(newList));
+            location.reload(); // Refresh page to show changes
+        }
+    </script>
+</body>
+</html>

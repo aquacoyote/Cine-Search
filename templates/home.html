@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CineSearch</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <nav class="header">
+        <a href="/" class="logo">CineSearch</a>
+        <a href="/watchlist" style="color: var(--text-muted); font-weight: 600; font-size: 0.9rem; transition: color 0.3s;">
+            My Watchlist
+        </a>
+    </nav>
+
+    <div class="hero-container">
+        <div class="glow-effect"></div>
+
+        <h1 class="hero-title">Discover<br>Cinema</h1>
+
+        <div class="search-wrapper">
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Search movies, series..." autocomplete="off">
+            </div>
+            <div id="suggestions"></div>
+        </div>
+
+        <form action="/search" method="get">
+            <input type="hidden" name="q" id="finalQuery">
+        </form>
+
+        <div style="margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+            <a href="/search?q=Dune" class="tag">Dune</a>
+            <a href="/search?q=Marvel" class="tag">Marvel</a>
+            <a href="/search?q=Sci-Fi" class="tag">Sci-Fi</a>
+            <a href="/search?q=Nolan" class="tag">Nolan</a>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
